@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>BALLIN STUDIO • Póvoa de Lanhoso</title>
+  <title>BALLINT STUDIO ® • Estética, Head Spa & Tattoo • Póvoa de Lanhoso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #070709;
-      --bg-slate: #111116;
-      --gold: #d4af37;
-      --gold-light: #f2da8c;
-      --gold-dim: rgba(212, 175, 55, 0.28);
-      --text-primary: #f6f4ef;
-      --text-secondary: #a8a49c;
-      --text-muted: #706c65;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-gold: rgba(212, 175, 55, 0.38);
+      /* Palette drawn from Ballint Studio's real interior: petrol slate, warm wood, champagne gold */
+      --bg-deep: #0b1014;
+      --bg-petrol: #16222a;
+      --bg-surface: rgba(15, 22, 28, 0.82);
+      --gold: #d6b164;
+      --gold-light: #f3dfa6;
+      --wood-warm: #c9a478;
+      --text-primary: #f7f4ee;
+      --text-secondary: #b5b0a6;
+      --text-muted: #7e7b74;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-gold: rgba(214, 177, 100, 0.40);
       --mbway-red: #d91e36;
       --success: #22c55e;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-top: env(safe-area-inset-top, 0px);
@@ -39,7 +42,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--bg-obsidian);
+      background-color: var(--bg-deep);
       color: var(--text-primary);
       font-family: var(--font-sans);
       user-select: none;
@@ -47,123 +50,74 @@
     }
 
     /* =========================================================================
-       DYNAMIC ENVIRONMENT BACKDROP (Changes smoothly per stage & room!)
+       LIVING AMBIENT LAYER (Real Studio Photo + Ken Burns + Golden Dust Canvas)
     ========================================================================= */
-    .scene-backdrop {
+    .ambient-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(212, 175, 55, 0.13), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 15% 85%, rgba(120, 95, 45, 0.10), transparent 65%),
-        linear-gradient(180deg, #09090c 0%, #0e0d12 55%, #050507 100%);
-      transition: background 0.9s var(--ease-cinematic);
+      background: radial-gradient(circle at 50% 25%, #1a2730 0%, #0b1014 70%);
     }
 
-    .scene-photo {
+    .ambient-bg-img {
       position: absolute;
-      inset: -4%;
+      inset: -6%;
       background-size: cover;
       background-position: center;
-      opacity: 0;
-      transform: scale(1.06);
-      filter: brightness(0.42) saturate(0.92);
-      transition: opacity 0.95s var(--ease-cinematic), transform 1.2s var(--ease-cinematic), filter 0.9s;
+      opacity: 0.42;
+      filter: saturate(0.9) brightness(0.65);
+      transition: background-image 0.8s ease, opacity 0.9s var(--ease-cinematic), filter 0.9s;
+      animation: kenBurns 22s ease-in-out infinite alternate;
       will-change: transform, opacity;
     }
 
-    .scene-photo.visible {
-      opacity: 1;
-    }
-
-    .scene-photo.zoomed {
-      transform: scale(1.13);
-      filter: brightness(0.32) saturate(0.95) blur(2px);
-    }
-
-    .scene-tint {
-      position: absolute;
-      inset: 0;
-      opacity: 0.9;
-      transition: background 0.9s var(--ease-cinematic);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.10), transparent 60%),
-        linear-gradient(180deg, rgba(6, 6, 8, 0.55) 0%, rgba(6, 6, 8, 0.25) 45%, rgba(6, 6, 8, 0.90) 100%);
-      pointer-events: none;
-    }
-
-    body[data-room="tattoo"] .scene-tint {
-      background:
-        radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.18), transparent 58%),
-        linear-gradient(180deg, rgba(10, 9, 8, 0.6) 0%, rgba(10, 9, 10, 0.3) 45%, rgba(6, 6, 8, 0.94) 100%);
-    }
-
-    body[data-room="aesthetics"] .scene-tint {
-      background:
-        radial-gradient(circle at 50% 28%, rgba(242, 218, 170, 0.20), transparent 58%),
-        linear-gradient(180deg, rgba(14, 11, 12, 0.58) 0%, rgba(12, 10, 12, 0.28) 45%, rgba(7, 6, 8, 0.93) 100%);
-    }
-
-    body[data-room="boutique"] .scene-tint {
-      background:
-        radial-gradient(circle at 50% 28%, rgba(190, 175, 130, 0.18), transparent 58%),
-        linear-gradient(180deg, rgba(9, 11, 15, 0.62) 0%, rgba(9, 10, 14, 0.30) 45%, rgba(6, 6, 8, 0.94) 100%);
-    }
-
-    /* Subtle reflective architectural floor (visible in Hall stage) */
-    .studio-floor {
-      position: fixed;
-      left: -20%;
-      right: -20%;
-      bottom: -8%;
-      height: 42vh;
-      z-index: 1;
-      background:
-        radial-gradient(ellipse 55% 42% at 50% 15%, rgba(212, 175, 55, 0.13), transparent 72%),
-        linear-gradient(180deg, rgba(16, 16, 22, 0) 0%, rgba(16, 16, 22, 0.72) 32%, #050507 100%);
-      border-top: 1px solid rgba(212, 175, 55, 0.12);
-      transform: perspective(600px) rotateX(62deg);
-      transform-origin: center top;
-      pointer-events: none;
-      transition: opacity 0.7s var(--ease-cinematic);
-    }
-
-    .floor-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 65% 75% at 50% 10%, black 15%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 65% 75% at 50% 10%, black 15%, transparent 80%);
-    }
-
-    body[data-stage="collaborator"] .studio-floor,
-    body[data-stage="services"] .studio-floor {
+    body[data-stage="services"] .ambient-bg-img {
       opacity: 0.28;
+      filter: saturate(0.85) brightness(0.45) blur(3px);
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      100% { transform: scale(1.10) translate3d(-1.5%, -1%, 0); }
+    }
+
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(214, 177, 100, 0.12), transparent 58%),
+        linear-gradient(180deg, rgba(11, 16, 20, 0.65) 0%, rgba(11, 16, 20, 0.35) 45%, rgba(9, 13, 16, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.7;
     }
 
     /* =========================================================================
-       TOP HEADER (Persistent after Entrance)
+       TOP HEADER
     ========================================================================= */
     .top-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 30;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: calc(14px + var(--safe-top)) 20px 14px;
-      background: linear-gradient(180deg, rgba(7, 7, 9, 0.88) 0%, rgba(7, 7, 9, 0) 100%);
+      padding: calc(14px + var(--safe-top)) 22px 14px;
+      background: linear-gradient(180deg, rgba(11, 16, 20, 0.88) 0%, rgba(11, 16, 20, 0) 100%);
       pointer-events: none;
       opacity: 0;
-      transform: translateY(-10px);
-      transition: opacity 0.6s var(--ease-cinematic), transform 0.6s var(--ease-cinematic);
+      transform: translateY(-12px);
+      transition: opacity 0.65s var(--ease-cinematic), transform 0.65s var(--ease-cinematic);
     }
 
     body:not([data-stage="entrance"]) .top-header {
@@ -177,7 +131,6 @@
       gap: 10px;
       pointer-events: auto;
       cursor: pointer;
-      min-width: 0;
     }
 
     .brand-icon {
@@ -191,50 +144,54 @@
       font-family: var(--font-serif);
       font-size: 1.15rem;
       color: var(--gold-light);
-      background: rgba(15, 15, 20, 0.78);
+      background: rgba(15, 22, 28, 0.8);
       flex-shrink: 0;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      min-width: 0;
     }
 
     .brand-name {
       font-family: var(--font-serif);
       font-size: 1.12rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
       line-height: 1.1;
       color: var(--text-primary);
       white-space: nowrap;
     }
 
     .brand-sub {
-      font-size: 0.60rem;
+      font-size: 0.58rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
       white-space: nowrap;
     }
 
-    .stage-pill {
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       pointer-events: auto;
+    }
+
+    .stage-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(16, 16, 22, 0.78);
+      background: rgba(15, 22, 28, 0.78);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
-      flex-shrink: 0;
-      max-width: 52vw;
+      max-width: 48vw;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -249,7 +206,7 @@
     }
 
     /* =========================================================================
-       STAGE SYSTEM (4 Cinematic Stages)
+       STAGE SYSTEM
     ========================================================================= */
     .stage {
       position: fixed;
@@ -258,7 +215,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.7s var(--ease-cinematic), transform 0.85s var(--ease-cinematic), visibility 0.7s;
+      transition: opacity 0.75s var(--ease-cinematic), transform 0.85s var(--ease-cinematic), visibility 0.75s;
     }
 
     .stage.active {
@@ -268,451 +225,445 @@
     }
 
     /* =========================================================================
-       STAGE 1: ENTRADA DA LOJA ("VAMOS COMEÇAR")
+       STAGE 1: A BELA ENTRADA COM PORTAS QUE ABREM
     ========================================================================= */
     .stage-entrance {
-      z-index: 25;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .door-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background:
+        linear-gradient(180deg, rgba(16, 24, 30, 0.86) 0%, rgba(11, 16, 20, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 1.15s var(--ease-out-expo);
+      z-index: 1;
+    }
+
+    .door-left {
+      left: 0;
+      border-right: 1px solid rgba(214, 177, 100, 0.30);
+    }
+
+    .door-right {
+      right: 0;
+      border-left: 1px solid rgba(214, 177, 100, 0.30);
+    }
+
+    .stage-entrance.opening .door-left {
+      transform: translateX(-104%);
+    }
+
+    .stage-entrance.opening .door-right {
+      transform: translateX(104%);
+    }
+
+    .entrance-content {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      text-align: center;
       padding: 28px;
-      transform: scale(1);
+      max-width: 560px;
+      transition: opacity 0.6s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
     }
 
-    body:not([data-stage="entrance"]) .stage-entrance {
-      transform: scale(1.14);
+    .stage-entrance.opening .entrance-content {
+      opacity: 0;
+      transform: scale(1.08);
     }
 
-    .entrance-monogram {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
+    .rating-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(214, 177, 100, 0.12);
+      border: 1px solid rgba(214, 177, 100, 0.35);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+      animation: fadeDown 0.9s var(--ease-out-expo) both;
+    }
+
+    .entrance-arch-mark {
+      width: 78px;
+      height: 98px;
+      border-radius: 999px 999px 10px 10px;
       border: 1px solid var(--border-gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       position: relative;
-      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.22), rgba(10, 10, 14, 0.88));
-      box-shadow: 0 0 42px rgba(212, 175, 55, 0.18), inset 0 0 18px rgba(212, 175, 55, 0.09);
+      background: radial-gradient(circle at 50% 35%, rgba(214, 177, 100, 0.22), rgba(11, 16, 20, 0.75));
+      box-shadow: 0 0 40px rgba(214, 177, 100, 0.16);
+      animation: fadeUp 0.9s var(--ease-out-expo) 0.08s both;
     }
 
-    .entrance-monogram::after {
-      content: '';
-      position: absolute;
-      inset: -7px;
-      border-radius: 50%;
-      border: 1px dashed rgba(212, 175, 55, 0.26);
-      animation: slowSpin 26s linear infinite;
-    }
-
-    .entrance-monogram span {
+    .entrance-arch-mark span {
       font-family: var(--font-serif);
-      font-size: 2.35rem;
+      font-size: 2.5rem;
       font-weight: 500;
-      background: linear-gradient(135deg, #faeaaf 0%, #d4af37 55%, #9e7b22 100%);
+      background: linear-gradient(135deg, #fff0c2 0%, #d6b164 60%, #9b7934 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .entrance-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.32em;
+      font-size: 0.70rem;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 10px;
-      text-align: center;
+      animation: fadeUp 0.9s var(--ease-out-expo) 0.15s both;
     }
 
     .entrance-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.7rem, 7.5vw, 4.6rem);
+      font-size: clamp(2.5rem, 8vw, 4.4rem);
       font-weight: 400;
-      letter-spacing: 0.16em;
-      text-align: center;
+      letter-spacing: 0.18em;
       line-height: 1.04;
       margin-bottom: 14px;
+      animation: fadeUp 0.9s var(--ease-out-expo) 0.22s both;
     }
 
     .entrance-subtitle {
-      font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+      font-size: clamp(0.88rem, 2.4vw, 1rem);
       color: var(--text-secondary);
-      text-align: center;
-      max-width: 430px;
+      max-width: 410px;
       line-height: 1.6;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       font-weight: 300;
+      animation: fadeUp 0.9s var(--ease-out-expo) 0.28s both;
     }
 
     .btn-gold-primary {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 16px 36px;
+      padding: 16px 38px;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.26), rgba(212, 175, 55, 0.08));
+      background: linear-gradient(135deg, rgba(214, 177, 100, 0.28), rgba(214, 177, 100, 0.09));
       color: var(--gold-light);
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: 0.90rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52), 0 0 26px rgba(212, 175, 55, 0.18);
-      transition: transform 0.3s var(--ease-cinematic), background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 28px rgba(214, 177, 100, 0.18);
+      transition: transform 0.35s var(--ease-out-expo), background 0.35s, box-shadow 0.35s;
+      animation: fadeUp 0.9s var(--ease-out-expo) 0.34s both;
+    }
+
+    .btn-gold-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 194, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 4s ease-in-out infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .btn-gold-primary:hover {
       transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.38), rgba(212, 175, 55, 0.16));
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.62), 0 0 36px rgba(212, 175, 55, 0.30);
+      background: linear-gradient(135deg, rgba(214, 177, 100, 0.40), rgba(214, 177, 100, 0.16));
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6), 0 0 36px rgba(214, 177, 100, 0.32);
     }
 
     .btn-gold-primary:active {
       transform: scale(0.97);
     }
 
-    .entrance-location {
+    .entrance-address {
       position: absolute;
-      bottom: calc(24px + var(--safe-bottom));
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      bottom: calc(22px + var(--safe-bottom));
+      left: 0;
+      right: 0;
+      z-index: 2;
+      text-align: center;
+      font-size: 0.70rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      text-align: center;
+      padding: 0 16px;
     }
 
-    .entrance-location span {
+    .entrance-address span {
       color: var(--gold);
     }
 
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* =========================================================================
-       STAGE 2: HALL 3D — DECIDIR: TATUAR, ESTÉTICA OU COMPRAR
+       STAGE 2: CORREDOR ARQUITETÓNICO ANIMADO (SEM CARTAS DE POKÉMON!)
+       Desktop: 3 salas verticais full-height que expandem suavemente ao passar o rato
+       Mobile: 3 portais arquitetónicos panorâmicos e vivos que respiram no ecrã
     ========================================================================= */
     .stage-hall {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
+      padding-top: calc(64px + var(--safe-top));
     }
 
-    .hall-prompt {
-      position: fixed;
-      top: calc(68px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
+    .hall-intro {
       text-align: center;
-      width: min(92vw, 520px);
-      pointer-events: none;
+      padding: 6px 20px 14px;
+      flex-shrink: 0;
+      z-index: 5;
     }
 
-    .hall-prompt-eyebrow {
-      font-size: 0.66rem;
-      letter-spacing: 0.26em;
+    .hall-intro-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 4px;
     }
 
-    .hall-prompt-title {
+    .hall-intro-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 4.2vw, 2.05rem);
+      font-size: clamp(1.5rem, 4.4vw, 2.2rem);
       font-weight: 400;
-      color: var(--text-primary);
       line-height: 1.15;
     }
 
-    .viewport-3d {
-      position: fixed;
-      inset: 0;
-      perspective: 1150px;
-      perspective-origin: 50% 52%;
+    .corridor-gallery {
+      flex: 1;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      overflow: hidden;
-    }
-
-    .viewport-3d:active {
-      cursor: grabbing;
-    }
-
-    .camera-rig {
-      position: relative;
+      gap: 0;
       width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translate3d(0, 14px, -420px) scale(0.88);
-      transition: transform 1.05s var(--ease-cinematic);
-      will-change: transform;
-    }
-
-    body[data-stage="hall"] .camera-rig {
-      transform: translate3d(0, 18px, 0px) scale(1);
-    }
-
-    body[data-stage="collaborator"] .camera-rig,
-    body[data-stage="services"] .camera-rig {
-      transform: translate3d(0, 18px, 260px) scale(1.15);
-    }
-
-    .carousel-ring {
+      min-height: 0;
       position: relative;
-      width: 0;
-      height: 0;
-      transform-style: preserve-3d;
-      will-change: transform;
     }
 
-    .carousel-ring.snapping {
-      transition: transform 0.8s var(--ease-cinematic);
-    }
-
-    .choice-portal {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: var(--portal-w, 340px);
-      height: var(--portal-h, 420px);
-      margin-left: calc(var(--portal-w, 340px) / -2);
-      margin-top: calc(var(--portal-h, 420px) / -2);
-      border-radius: 24px;
-      transform-style: preserve-3d;
+    .corridor-wing {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
       cursor: pointer;
-      transition: filter 0.45s var(--ease-cinematic);
-    }
-
-    .choice-portal:not(.is-front) {
-      filter: brightness(0.58) saturate(0.75);
-    }
-
-    .choice-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #101016;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      transition: border-color 0.35s, box-shadow 0.35s;
+      border-right: 1px solid rgba(214, 177, 100, 0.16);
+      transition: flex 0.85s var(--ease-out-expo), filter 0.6s;
     }
 
-    .choice-portal.is-front .choice-frame {
-      border-color: rgba(212, 175, 55, 0.72);
-      box-shadow:
-        0 34px 85px rgba(0, 0, 0, 0.82),
-        0 0 38px rgba(212, 175, 55, 0.18),
-        0 0 0 1px rgba(212, 175, 55, 0.22) inset;
+    .corridor-wing:last-child {
+      border-right: none;
     }
 
-    .portal-bg {
+    @media (hover: hover) {
+      .corridor-gallery:hover .corridor-wing {
+        flex: 0.82;
+        filter: brightness(0.72);
+      }
+
+      .corridor-gallery .corridor-wing:hover {
+        flex: 1.55;
+        filter: brightness(1.04);
+      }
+    }
+
+    .wing-photo {
       position: absolute;
-      inset: 0;
+      inset: -4%;
       background-size: cover;
       background-position: center;
-      transition: transform 0.85s var(--ease-cinematic);
+      transition: transform 1.2s var(--ease-out-expo), filter 0.7s;
+      filter: brightness(0.56) saturate(0.92);
+      will-change: transform;
     }
 
-    .choice-portal.is-front .portal-bg {
-      transform: scale(1.04);
+    .corridor-wing:hover .wing-photo {
+      transform: scale(1.07);
+      filter: brightness(0.76) saturate(1.05);
     }
 
-    .portal-bg.preset-tattoo {
-      background:
-        radial-gradient(circle at 50% 22%, rgba(212, 175, 55, 0.28), transparent 54%),
-        linear-gradient(165deg, #1d1915 0%, #100f13 58%, #070709 100%);
-    }
-
-    .portal-bg.preset-aesthetics {
-      background:
-        radial-gradient(circle at 50% 22%, rgba(242, 215, 165, 0.28), transparent 54%),
-        linear-gradient(165deg, #1d181a 0%, #121015 58%, #08070a 100%);
-    }
-
-    .portal-bg.preset-boutique {
-      background:
-        radial-gradient(circle at 50% 22%, rgba(212, 175, 55, 0.24), transparent 52%),
-        linear-gradient(165deg, #151820 0%, #0f1016 58%, #070709 100%);
-    }
-
-    .portal-arch {
+    .wing-light-beam {
       position: absolute;
-      inset: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(212, 175, 55, 0.16);
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      height: 60%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(214, 177, 100, 0.24), transparent 72%);
+      opacity: 0.45;
+      transition: opacity 0.6s;
       pointer-events: none;
     }
 
-    .portal-scrim {
+    .corridor-wing:hover .wing-light-beam {
+      opacity: 0.95;
+    }
+
+    .wing-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(7, 7, 9, 0.12) 0%,
-        rgba(7, 7, 9, 0.28) 44%,
-        rgba(7, 7, 9, 0.88) 80%,
-        rgba(7, 7, 9, 0.97) 100%
+        rgba(11, 16, 20, 0.35) 0%,
+        rgba(11, 16, 20, 0.15) 38%,
+        rgba(11, 16, 20, 0.84) 76%,
+        rgba(8, 12, 15, 0.96) 100%
       );
       pointer-events: none;
     }
 
-    .portal-top {
+    /* Subtle architectural arch line framing the doorway */
+    .wing-arch-outline {
       position: absolute;
-      top: 20px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 2;
-    }
-
-    .portal-tag {
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(10, 10, 14, 0.68);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      backdrop-filter: blur(8px);
-    }
-
-    .portal-emblem {
-      position: absolute;
-      top: 34%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.26);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.14), transparent 72%);
-      color: var(--gold-light);
-      font-size: 1.9rem;
+      inset: 18px 18px 18px 18px;
+      border-radius: 180px 180px 0 0;
+      border: 1px solid rgba(214, 177, 100, 0.16);
+      border-bottom: none;
       pointer-events: none;
+      transition: border-color 0.5s, inset 0.6s var(--ease-out-expo);
     }
 
-    .portal-bg.has-photo ~ .portal-emblem {
-      opacity: 0;
+    .corridor-wing:hover .wing-arch-outline {
+      border-color: rgba(214, 177, 100, 0.48);
+      inset: 12px 14px 14px 14px;
     }
 
-    .portal-body {
+    .wing-content {
       position: relative;
-      z-index: 2;
-      padding: 22px;
+      z-index: 3;
+      padding: 28px 26px calc(28px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
+      transform: translateY(6px);
+      transition: transform 0.65s var(--ease-out-expo);
     }
 
-    .portal-action-word {
+    .corridor-wing:hover .wing-content {
+      transform: translateY(0);
+    }
+
+    .wing-number {
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .wing-title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 5vw, 2.55rem);
-      font-weight: 500;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 400;
       line-height: 1.02;
       color: var(--text-primary);
     }
 
-    .portal-sub {
-      font-size: 0.80rem;
+    .wing-desc {
+      font-size: 0.84rem;
+      line-height: 1.5;
       color: var(--text-secondary);
-      line-height: 1.45;
-      margin-bottom: 6px;
+      max-width: 340px;
     }
 
-    .portal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .portal-hint {
-      font-size: 0.74rem;
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .portal-btn {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.40);
-    }
-
-    .hall-dock {
-      position: fixed;
-      bottom: calc(18px + var(--safe-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 22;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(14, 14, 20, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    .dock-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 999px;
-      cursor: pointer;
+    .wing-enter-row {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-      transition: background 0.25s, color 0.25s;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
 
-    .dock-btn.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.12));
-      color: var(--gold-light);
-      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.38);
+    .wing-enter-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.45s var(--ease-out-expo);
+    }
+
+    .corridor-wing:hover .wing-enter-line {
+      width: 52px;
+    }
+
+    /* Mobile: Stacked living architectural bands (fills screen gracefully, zero card feel) */
+    @media (max-width: 820px) {
+      .corridor-gallery {
+        flex-direction: column;
+      }
+
+      .corridor-wing {
+        border-right: none;
+        border-bottom: 1px solid rgba(214, 177, 100, 0.20);
+        justify-content: center;
+      }
+
+      .corridor-wing:last-child {
+        border-bottom: none;
+      }
+
+      .wing-arch-outline {
+        inset: 10px;
+        border-radius: 16px;
+        border-bottom: 1px solid rgba(214, 177, 100, 0.14);
+      }
+
+      .wing-content {
+        padding: 18px 22px;
+        transform: none;
+      }
+
+      .wing-title {
+        font-size: 1.95rem;
+      }
+
+      .wing-desc {
+        font-size: 0.79rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
     }
 
     /* =========================================================================
-       STAGE 3: REVELAÇÃO DA COLABORADORA RESPONSÁVEL (SPOTLIGHT)
+       STAGE 3: REVELAÇÃO DA COLABORADORA RESPONSÁVEL
     ========================================================================= */
     .stage-collaborator {
       display: flex;
@@ -720,79 +671,60 @@
       justify-content: center;
       padding: calc(74px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
       overflow-y: auto;
-      transform: translateY(24px) scale(0.96);
     }
 
-    .stage-collaborator.active {
-      transform: translateY(0) scale(1);
-    }
-
-    .collab-card {
-      width: min(440px, 100%);
+    .collab-spotlight {
+      width: min(820px, 100%);
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
       border-radius: 28px;
-      background: rgba(14, 14, 20, 0.86);
+      overflow: hidden;
+      background: rgba(14, 21, 27, 0.84);
       border: 1px solid var(--border-gold);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.12);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78), 0 0 42px rgba(214, 177, 100, 0.12);
+      transform: translateY(22px) scale(0.97);
+      transition: transform 0.8s var(--ease-out-expo);
     }
 
-    .collab-portrait-wrap {
+    .stage-collaborator.active .collab-spotlight {
+      transform: translateY(0) scale(1);
+    }
+
+    .collab-visual {
       position: relative;
-      width: 100%;
-      height: clamp(230px, 34vh, 300px);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.24), transparent 62%),
-        linear-gradient(160deg, #1b1817 0%, #0d0d12 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 360px;
+      background: #10181f;
       overflow: hidden;
     }
 
-    .collab-portrait-img {
+    .collab-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      display: none;
+      object-position: center;
+      filter: brightness(0.86) contrast(1.04);
+      transition: transform 1.4s var(--ease-out-expo);
+      transform: scale(1.08);
     }
 
-    .collab-portrait-img.loaded {
-      display: block;
+    .stage-collaborator.active .collab-photo {
+      transform: scale(1);
     }
 
-    .collab-avatar-fallback {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-gold);
-      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.26), rgba(12, 12, 18, 0.92));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 2.8rem;
-      color: var(--gold-light);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.16);
-    }
-
-    .collab-portrait-scrim {
+    .collab-visual-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 10, 14, 0.1) 40%, rgba(14, 14, 20, 0.98) 100%);
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(11, 16, 20, 0.12) 0%, rgba(11, 16, 20, 0.75) 100%);
     }
 
-    .collab-area-badge {
+    .collab-area-pill {
       position: absolute;
-      top: 16px;
-      left: 16px;
+      top: 18px;
+      left: 18px;
       z-index: 2;
       font-size: 0.65rem;
       font-weight: 600;
@@ -801,21 +733,20 @@
       color: var(--gold-light);
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(10, 10, 14, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(11, 16, 20, 0.72);
+      border: 1px solid rgba(214, 177, 100, 0.38);
       backdrop-filter: blur(8px);
     }
 
-    .collab-info {
-      padding: 6px 26px 26px;
-      text-align: center;
+    .collab-details {
+      padding: 34px 32px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .collab-role-label {
+    .collab-role {
       font-size: 0.68rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -825,31 +756,29 @@
 
     .collab-name {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 6vw, 2.5rem);
+      font-size: clamp(2.1rem, 4.5vw, 2.8rem);
       font-weight: 500;
       line-height: 1.05;
-      color: var(--text-primary);
     }
 
     .collab-specialty {
-      font-size: 0.80rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
-      letter-spacing: 0.04em;
+      line-height: 1.45;
     }
 
     .collab-quote {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       color: var(--text-primary);
-      opacity: 0.9;
       line-height: 1.45;
-      margin: 8px 0 14px;
-      max-width: 340px;
+      padding-left: 14px;
+      border-left: 2px solid var(--gold);
+      margin: 10px 0 18px;
     }
 
     .collab-actions {
-      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -866,7 +795,7 @@
       font-size: 0.80rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.25s, color 0.25s;
     }
 
     .btn-ghost:hover {
@@ -874,29 +803,40 @@
       color: var(--text-primary);
     }
 
+    @media (max-width: 760px) {
+      .collab-spotlight {
+        grid-template-columns: 1fr;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+      }
+
+      .collab-visual {
+        min-height: 220px;
+      }
+
+      .collab-details {
+        padding: 22px 22px 24px;
+      }
+    }
+
     /* =========================================================================
-       STAGE 4: SERVIÇOS DENTRO DO ESPAÇO CORRESPONDENTE
+       STAGE 4: SERVIÇOS REAIS DENTRO DO ESPAÇO CORRESPONDENTE
     ========================================================================= */
     .stage-services {
       display: flex;
       flex-direction: column;
-      padding: calc(74px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
       align-items: center;
+      padding: calc(74px + var(--safe-top)) 18px calc(20px + var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      transform: translateY(28px);
-    }
-
-    .stage-services.active {
-      transform: translateY(0);
     }
 
     .room-workspace {
-      width: min(920px, 100%);
+      width: min(960px, 100%);
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-bottom: 24px;
+      gap: 16px;
+      padding-bottom: 26px;
     }
 
     .room-banner {
@@ -907,10 +847,10 @@
       gap: 14px;
       padding: 18px 22px;
       border-radius: 22px;
-      background: rgba(14, 14, 20, 0.78);
+      background: var(--bg-surface);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     .room-banner-left {
@@ -924,15 +864,9 @@
       height: 52px;
       border-radius: 50%;
       border: 1px solid var(--border-gold);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(16, 16, 22, 0.9));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      color: var(--gold-light);
       overflow: hidden;
       flex-shrink: 0;
+      background: var(--bg-petrol);
     }
 
     .mini-avatar img {
@@ -943,7 +877,7 @@
 
     .room-banner-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 4vw, 1.9rem);
+      font-size: clamp(1.5rem, 4vw, 1.95rem);
       font-weight: 500;
       line-height: 1.1;
     }
@@ -968,28 +902,29 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      text-decoration: none;
+      transition: all 0.25s;
     }
 
     .btn-pill-small:hover {
       border-color: var(--border-gold);
       color: var(--text-primary);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(214, 177, 100, 0.12);
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 14px;
     }
 
     .service-card {
       padding: 20px;
       border-radius: 20px;
-      background: rgba(14, 14, 20, 0.80);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -997,13 +932,19 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.25s var(--ease-cinematic), border-color 0.25s, box-shadow 0.25s;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: cardReveal 0.65s var(--ease-out-expo) forwards;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .service-card:hover {
+      border-color: rgba(214, 177, 100, 0.52);
       transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.48);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
     }
 
     .service-top {
@@ -1032,7 +973,7 @@
     }
 
     .price-total {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -1045,7 +986,7 @@
     }
 
     .service-desc {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.5;
       color: var(--text-secondary);
     }
@@ -1054,8 +995,8 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.48);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.08));
+      border: 1px solid rgba(214, 177, 100, 0.48);
+      background: linear-gradient(135deg, rgba(214, 177, 100, 0.24), rgba(214, 177, 100, 0.08));
       color: var(--gold-light);
       font-family: var(--font-sans);
       font-size: 0.82rem;
@@ -1070,21 +1011,47 @@
     }
 
     .btn-book:hover {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.36), rgba(212, 175, 55, 0.16));
+      background: linear-gradient(135deg, rgba(214, 177, 100, 0.36), rgba(214, 177, 100, 0.16));
     }
 
-    .btn-book:active {
-      transform: scale(0.98);
+    .studio-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(11, 16, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .studio-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
     }
 
     /* =========================================================================
-       MB WAY CHECKOUT MODAL
+       MB WAY / RESERVA MODAL
     ========================================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 4, 7, 0.78);
+      background: rgba(5, 8, 11, 0.80);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: flex;
@@ -1106,7 +1073,7 @@
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 24px;
-      background: #111117;
+      background: #10171d;
       border: 1px solid var(--border-gold);
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
       padding: 24px;
@@ -1154,11 +1121,6 @@
       cursor: pointer;
     }
 
-    .btn-close-circle:hover {
-      color: var(--text-primary);
-      border-color: var(--border-gold);
-    }
-
     .checkout-summary {
       padding: 14px 16px;
       border-radius: 14px;
@@ -1167,17 +1129,8 @@
       margin-bottom: 18px;
     }
 
-    .summary-service {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .summary-pro {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .summary-service { font-size: 0.98rem; font-weight: 600; }
+    .summary-pro { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
 
     .summary-breakdown {
       display: flex;
@@ -1189,19 +1142,12 @@
       font-size: 0.82rem;
     }
 
-    .summary-pay-now {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
+    .summary-pay-now { font-size: 1.25rem; font-weight: 700; color: var(--gold-light); }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
+    .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1209,12 +1155,7 @@
       margin-bottom: 7px;
     }
 
-    .slot-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .slot-pill {
       padding: 9px 8px;
       border-radius: 10px;
@@ -1223,14 +1164,13 @@
       color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 0.75rem;
-      font-weight: 500;
       cursor: pointer;
       text-align: center;
     }
 
     .slot-pill.selected {
       border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.16);
+      background: rgba(214, 177, 100, 0.16);
       color: var(--gold-light);
     }
 
@@ -1243,9 +1183,7 @@
       overflow: hidden;
     }
 
-    .input-wrap:focus-within {
-      border-color: var(--gold);
-    }
+    .input-wrap:focus-within { border-color: var(--gold); }
 
     .phone-prefix {
       padding: 12px 12px 12px 14px;
@@ -1253,7 +1191,7 @@
       font-weight: 600;
       color: var(--gold-light);
       border-right: 1px solid var(--border-subtle);
-      background: rgba(212, 175, 55, 0.06);
+      background: rgba(214, 177, 100, 0.06);
     }
 
     .form-input {
@@ -1269,16 +1207,7 @@
       -webkit-user-select: text;
     }
 
-    .form-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .form-error {
-      font-size: 0.76rem;
-      color: #ff6b7d;
-      margin-top: 6px;
-      min-height: 18px;
-    }
+    .form-error { font-size: 0.76rem; color: #ff6b7d; margin-top: 6px; min-height: 18px; }
 
     .btn-mbway-pay {
       width: 100%;
@@ -1311,9 +1240,7 @@
       gap: 14px;
     }
 
-    .status-view.active {
-      display: flex;
-    }
+    .status-view.active { display: flex; }
 
     .pulse-ring {
       width: 68px;
@@ -1351,7 +1278,7 @@
       letter-spacing: 0.12em;
       padding: 8px 16px;
       border-radius: 10px;
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(214, 177, 100, 0.12);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
     }
@@ -1359,151 +1286,159 @@
 </head>
 <body data-stage="entrance">
 
-  <!-- DYNAMIC ENVIRONMENT BACKDROP -->
-  <div class="scene-backdrop" aria-hidden="true">
-    <div class="scene-photo" id="scenePhoto"></div>
-    <div class="scene-tint"></div>
+  <!-- LIVING AMBIENT BACKDROP -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-bg-img" id="ambientBgImg"></div>
+    <div class="ambient-vignette"></div>
   </div>
-  <div class="studio-floor" aria-hidden="true">
-    <div class="floor-grid"></div>
-  </div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
 
   <!-- TOP HEADER -->
   <header class="top-header">
-    <div class="brand-mark" id="brandReset" title="Voltar ao Hall da Loja">
+    <div class="brand-mark" id="brandReset" title="Voltar ao Interior do Studio">
       <div class="brand-icon">B</div>
       <div class="brand-text">
-        <span class="brand-name">BALLIN</span>
+        <span class="brand-name">BALLINT</span>
         <span class="brand-sub">Póvoa de Lanhoso</span>
       </div>
     </div>
-    <div class="stage-pill">
-      <span class="stage-dot"></span>
-      <span id="stageLabel">Interior da Loja</span>
+    <div class="header-right">
+      <div class="stage-pill">
+        <span class="stage-dot"></span>
+        <span id="stageLabel">Interior do Studio</span>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       STAGE 1: ENTRADA DA LOJA ("VAMOS COMEÇAR")
+       STAGE 1: ENTRADA DO STUDIO (PORTAS QUE ABREM)
   ========================================================================= -->
   <section class="stage stage-entrance active" id="stageEntrance">
-    <div class="entrance-monogram"><span>B</span></div>
-    <div class="entrance-eyebrow">Tattoo • Estética • Boutique</div>
-    <h1 class="entrance-title">BALLIN STUDIO</h1>
-    <p class="entrance-subtitle">
-      Entra no nosso espaço, conhece a profissional certa para ti e reserva a tua experiência em segundos.
-    </p>
-    <button class="btn-gold-primary" id="btnStart" type="button">
-      <span>Vamos Começar</span>
-      <span aria-hidden="true">→</span>
-    </button>
-    <div class="entrance-location">
-      <span>✦</span> Póvoa de Lanhoso • Terra do Ouro <span>✦</span>
+    <div class="door-panel door-left"></div>
+    <div class="door-panel door-right"></div>
+
+    <div class="entrance-content">
+      <div class="rating-chip">★★★★★ 5.0 • 47 Avaliações • Estética & Tattoo</div>
+      <div class="entrance-arch-mark"><span>B</span></div>
+      <div class="entrance-eyebrow">Estética • Head Spa • Tattoo • Piercing</div>
+      <h1 class="entrance-title">BALLINT STUDIO</h1>
+      <p class="entrance-subtitle">
+        Um espaço de autor na Póvoa de Lanhoso. Entra no nosso studio, conhece a especialista certa para ti e marca o teu momento.
+      </p>
+      <button class="btn-gold-primary" id="btnStart" type="button">
+        <span>Vamos Começar</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="entrance-address">
+      <span>✦</span> R. Maria da Fonte 164 • Póvoa de Lanhoso <span>✦</span>
     </div>
   </section>
 
   <!-- =========================================================================
-       STAGE 2: HALL DA LOJA — DECIDIR: TATUAR, ESTÉTICA OU COMPRAR
+       STAGE 2: CORREDOR ARQUITETÓNICO ANIMADO (TATUAR / ESTÉTICA / COMPRAR)
   ========================================================================= -->
   <section class="stage stage-hall" id="stageHall">
-    <div class="hall-prompt">
-      <div class="hall-prompt-eyebrow">Bem-vindo ao Ballin Studio</div>
-      <h2 class="hall-prompt-title">O que gostavas de fazer hoje?</h2>
+    <div class="hall-intro">
+      <div class="hall-intro-eyebrow">Bem-vindo ao Ballint Studio ®</div>
+      <h2 class="hall-intro-title">Escolhe o espaço onde queres entrar</h2>
     </div>
 
-    <div class="viewport-3d" id="viewport3d">
-      <div class="camera-rig">
-        <div class="carousel-ring" id="carouselRing">
-          <!-- Portals injected dynamically -->
-        </div>
-      </div>
+    <div class="corridor-gallery" id="corridorGallery">
+      <!-- 3 living architectural wings injected dynamically -->
     </div>
-
-    <nav class="hall-dock" id="hallDock" aria-label="Escolher área">
-      <!-- Dock buttons injected dynamically -->
-    </nav>
   </section>
 
   <!-- =========================================================================
-       STAGE 3: COLABORADORA RESPONSÁVEL (SPOTLIGHT)
+       STAGE 3: COLABORADORA RESPONSÁVEL
   ========================================================================= -->
   <section class="stage stage-collaborator" id="stageCollaborator">
-    <div class="collab-card">
-      <div class="collab-portrait-wrap">
-        <span class="collab-area-badge" id="collabAreaBadge">Atelier de Tatuagem</span>
-        <img class="collab-portrait-img" id="collabPortraitImg" alt="" />
-        <div class="collab-avatar-fallback" id="collabAvatarFallback">AR</div>
-        <div class="collab-portrait-scrim"></div>
+    <div class="collab-spotlight">
+      <div class="collab-visual">
+        <span class="collab-area-pill" id="collabAreaBadge">Tattoo & Piercing</span>
+        <img class="collab-photo" id="collabPhoto" alt="" />
+        <div class="collab-visual-scrim"></div>
       </div>
-      <div class="collab-info">
-        <span class="collab-role-label" id="collabRoleLabel">Responsável pelo Espaço</span>
-        <h2 class="collab-name" id="collabName">Alexa Reed</h2>
-        <p class="collab-specialty" id="collabSpecialty">Fine-Line • Micro-Realismo • Floral</p>
-        <p class="collab-quote" id="collabQuote">"Cada traço é pensado ao milímetro para contar a tua história."</p>
+      <div class="collab-details">
+        <span class="collab-role" id="collabRole">Especialista Responsável</span>
+        <h2 class="collab-name" id="collabName">Equipa Tattoo Ballint</h2>
+        <p class="collab-specialty" id="collabSpecialty">Fine Line • Mini Realismo • Piercing</p>
+        <p class="collab-quote" id="collabQuote"></p>
         <div class="collab-actions">
           <button class="btn-gold-primary" id="btnEnterServices" type="button" style="width:100%;">
-            <span id="btnEnterServicesText">Entrar no Gabinete & Ver Serviços</span>
+            <span id="btnEnterServicesText">Entrar no Espaço & Ver Serviços</span>
             <span aria-hidden="true">→</span>
           </button>
-          <button class="btn-ghost" id="btnBackToHall" type="button">← Escolher outra área</button>
+          <button class="btn-ghost" id="btnBackToHall" type="button">← Voltar ao Corredor</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       STAGE 4: SERVIÇOS DENTRO DO ESPAÇO CORRESPONDENTE
+       STAGE 4: SERVIÇOS REAIS DENTRO DO ESPAÇO CORRESPONDENTE
   ========================================================================= -->
   <section class="stage stage-services" id="stageServices">
     <div class="room-workspace">
       <div class="room-banner">
         <div class="room-banner-left">
-          <div class="mini-avatar" id="servicesMiniAvatar">AR</div>
+          <div class="mini-avatar" id="servicesMiniAvatar"></div>
           <div>
-            <h2 class="room-banner-title" id="servicesRoomTitle">Atelier de Tatuagem</h2>
-            <p class="room-banner-sub" id="servicesRoomSub">Com Alexa Reed • Fine-Line & Micro-Realismo</p>
+            <h2 class="room-banner-title" id="servicesRoomTitle">Tatuagem & Piercing</h2>
+            <p class="room-banner-sub" id="servicesRoomSub">Ballint Studio • Póvoa de Lanhoso</p>
           </div>
         </div>
         <div class="room-nav-actions">
           <button class="btn-pill-small" id="btnBackToCollab" type="button">← Colaboradora</button>
-          <button class="btn-pill-small" id="btnSwitchArea" type="button">Trocar Área</button>
+          <button class="btn-pill-small" id="btnSwitchArea" type="button">Trocar Espaço</button>
         </div>
       </div>
 
       <div class="services-grid" id="servicesGrid">
-        <!-- Service cards injected dynamically -->
+        <!-- Services injected dynamically -->
       </div>
+
+      <footer class="studio-footer-bar">
+        <div>
+          <strong>Ballint Studio ®</strong> • R. Maria da Fonte 164, Póvoa de Lanhoso • Ter–Sex 10h–18h | Sáb 10h–15h
+        </div>
+        <div class="studio-footer-links">
+          <a class="footer-link" href="tel:+351927332770">📞 927 332 770</a>
+          <a class="footer-link" href="https://maps.google.com/?daddr=R.%20Maria%20da%20Fonte%20164%2C%204830-582%20P%C3%B3voa%20de%20Lanhoso%2C%20Portugal" target="_blank" rel="noopener">📍 Como Chegar</a>
+          <a class="footer-link" href="https://www.instagram.com/ballintstudio.official/" target="_blank" rel="noopener">✦ Instagram</a>
+        </div>
+      </footer>
     </div>
   </section>
 
   <!-- =========================================================================
-       MB WAY CHECKOUT MODAL
+       MB WAY / MARCAÇÃO MODAL
   ========================================================================= -->
   <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
       <div class="modal-head">
-        <span class="mbway-badge" id="checkoutTitle">● MB WAY Seguro</span>
-        <button class="btn-close-circle" id="btnCloseModal" type="button" aria-label="Fechar checkout">✕</button>
+        <span class="mbway-badge" id="checkoutTitle">● Reserva MB WAY</span>
+        <button class="btn-close-circle" id="btnCloseModal" type="button" aria-label="Fechar">✕</button>
       </div>
 
-      <!-- STEP 1: FORM -->
       <div id="checkoutFormView">
         <div class="checkout-summary">
           <div class="summary-service" id="summaryService">Serviço</div>
-          <div class="summary-pro" id="summaryPro">Profissional</div>
+          <div class="summary-pro" id="summaryPro">Ballint Studio</div>
           <div class="summary-breakdown">
             <span id="summaryPayLabel">Sinal de Reserva (MB WAY)</span>
-            <span class="summary-pay-now" id="summaryPayNow">30€</span>
+            <span class="summary-pay-now" id="summaryPayNow">25€</span>
           </div>
           <div class="summary-pro" id="summaryRestNote" style="margin-top:6px;"></div>
         </div>
 
         <div class="form-group" id="slotGroup">
-          <label class="form-label">Horário sugerido</label>
+          <label class="form-label">Sugestão de Horário (Ter–Sáb)</label>
           <div class="slot-grid" id="slotGrid">
-            <button type="button" class="slot-pill selected" data-slot="Amanhã • 11:00">Amanhã 11:00</button>
-            <button type="button" class="slot-pill" data-slot="Amanhã • 15:30">Amanhã 15:30</button>
-            <button type="button" class="slot-pill" data-slot="Sábado • 10:30">Sáb 10:30</button>
+            <button type="button" class="slot-pill selected" data-slot="Terça • 10:30">Ter 10:30</button>
+            <button type="button" class="slot-pill" data-slot="Quinta • 15:00">Qui 15:00</button>
+            <button type="button" class="slot-pill" data-slot="Sábado • 11:00">Sáb 11:00</button>
           </div>
         </div>
 
@@ -1518,36 +1453,34 @@
           <label class="form-label" for="mbwayPhone">Telemóvel MB WAY</label>
           <div class="input-wrap">
             <span class="phone-prefix">+351</span>
-            <input class="form-input" id="mbwayPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="912 345 678" autocomplete="tel-national" />
+            <input class="form-input" id="mbwayPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="927 332 770" autocomplete="tel-national" />
           </div>
           <div class="form-error" id="formError"></div>
         </div>
 
-        <button class="btn-mbway-pay" id="btnSubmitMbway" type="button">Enviar Pedido MB WAY</button>
+        <button class="btn-mbway-pay" id="btnSubmitMbway" type="button">Confirmar Pedido MB WAY</button>
         <p class="checkout-note">
-          Receberás uma notificação na tua app MB WAY para autorizar o valor. Sem custos adicionais.
+          Pagamento seguro do sinal na app MB WAY. Restante valor acertado presencialmente no studio.
         </p>
       </div>
 
-      <!-- STEP 2: WAITING -->
       <div class="status-view" id="checkoutWaitingView">
         <div class="pulse-ring">📱</div>
         <h3 style="font-family:var(--font-serif); font-size:1.6rem; font-weight:500;">A aguardar confirmação</h3>
         <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5;">
-          Enviámos um pedido de <strong id="waitAmount" style="color:var(--gold-light)">30€</strong> para <strong id="waitPhone" style="color:var(--text-primary)">+351 912 345 678</strong>.<br>
-          Abre a app MB WAY e aceita o pagamento.
+          Enviámos um pedido de <strong id="waitAmount" style="color:var(--gold-light)">25€</strong> para <strong id="waitPhone" style="color:var(--text-primary)">+351 9XX XXX XXX</strong>.<br>
+          Abre a app MB WAY para autorizar.
         </p>
         <div style="font-size:0.78rem; color:var(--text-muted);" id="waitTimer">Expira em 03:59</div>
       </div>
 
-      <!-- STEP 3: SUCCESS -->
       <div class="status-view" id="checkoutSuccessView">
         <div class="success-check">✓</div>
-        <h3 style="font-family:var(--font-serif); font-size:1.75rem; font-weight:500;">Confirmado!</h3>
+        <h3 style="font-family:var(--font-serif); font-size:1.75rem; font-weight:500;">Marcação Confirmada!</h3>
         <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;" id="successDetails"></p>
-        <div class="ref-code" id="bookingRef">BLN-2026-8492</div>
+        <div class="ref-code" id="bookingRef">BLT-2026-4830</div>
         <button class="btn-book" id="btnDoneCheckout" type="button" style="margin-top:6px;">
-          Voltar ao Ballin Studio
+          Voltar ao Ballint Studio
         </button>
       </div>
     </div>
@@ -1555,154 +1488,157 @@
 
   <script>
     /* =========================================================================
-       CONFIGURAÇÃO DO STUDIO — PRONTO PARA AS FOTOS REAIS DA LOJA
-       -> Assim que enviares as fotos, basta preencher os caminhos abaixo!
+       BALLINT STUDIO ® — DADOS REAIS (PÓVOA DE LANHOSO)
     ========================================================================= */
     const STUDIO_CONFIG = {
-      // Foto da fachada / entrada da loja (Passo 1: "Vamos Começar")
-      entranceImage: "",
-      // Foto do interior / hall principal da loja (Passo 2: Escolher Tatuar / Estética / Comprar)
-      hallImage: "",
+      entranceImage: "./assets/studio-interior.jpg",
+      hallImage: "./assets/studio-interior.jpg",
       areas: [
         {
           id: "tattoo",
-          actionWord: "Tatuar",
-          tag: "Atelier de Tatuagem",
-          shortDesc: "Fine-Line, micro-realismo e desenhos de autor num gabinete privado.",
-          priceHint: "Desde 65€",
-          icon: "✦",
-          presetClass: "preset-tattoo",
-          // Fotos reais (preencher quando enviadas):
-          portalImage: "",        // Imagem do cartão no Hall
-          roomInteriorImage: "",  // Fundo do gabinete onde aparecem os serviços
+          wingNumber: "01 • Atelier",
+          actionWord: "Tatuar & Piercing",
+          tag: "Tatuagem & Piercing",
+          shortDesc: "Fine line, mini realismo, black & grey, dotwork e perfurações em titânio grau implante.",
+          wingPhoto: "./assets/tattoo-work.jpg",
+          roomBackdrop: "./assets/tattoo-work.jpg",
           collaborator: {
-            name: "Alexa Reed",
-            role: "Tatuadora Responsável",
-            specialty: "Fine-Line • Micro-Realismo • Floral",
-            quote: "Cada traço é desenhado à medida da tua pele, num ambiente calmo e exclusivo.",
-            avatar: "AR",
-            photo: ""             // Foto/retrato real da colaboradora
+            name: "Artista Tattoo & Piercing",
+            role: "Responsável • Atelier Tattoo",
+            specialty: "Fine Line • Mini Realismo • Dotwork • Piercing Titânio",
+            quote: "Cada peça é desenhada à medida da tua pele, com traço delicado e máxima higiene clínica.",
+            photo: "./assets/tattoo-work.jpg"
           },
           ctaToServices: "Entrar no Atelier & Ver Serviços",
           isShop: false,
           services: [
             {
               id: "tat-fineline",
-              name: "Tatuagem Fine-Line Personalizada",
-              duration: "1h 30m • Até 10cm",
-              total: 90,
-              deposit: 30,
-              desc: "Design exclusivo adaptado à anatomia com agulhas ultra-finas e material certificado."
+              name: "Tatuagem Fine Line Personalizada",
+              duration: "1h 30m • Desenho exclusivo",
+              total: 85,
+              deposit: 25,
+              desc: "Traço fino de alta precisão, composições florais, escritas delicadas e símbolos minimalistas."
             },
             {
-              id: "tat-micro",
-              name: "Micro-Tattoo Floral / Minimal",
-              duration: "1h • Até 5cm",
-              total: 65,
-              deposit: 20,
-              desc: "Peça delicada de detalhe subtil, ideal para primeira tatuagem ou apontamento elegante."
+              id: "tat-mini-realismo",
+              name: "Mini Realismo / Black & Grey",
+              duration: "2h 30m • Sombreamento de detalhe",
+              total: 140,
+              deposit: 40,
+              desc: "Retratos subtis, borboletas, botânica sombreada e trabalhos em dotwork de autor."
             },
             {
-              id: "tat-exclusiva",
-              name: "Sessão Exclusiva de Autor (3h)",
-              duration: "3h • Composição média/grande",
-              total: 180,
-              deposit: 50,
-              desc: "Bloco privado de 3 horas para projetos detalhados ou várias micro-tattoos na mesma sessão."
+              id: "tat-piercing",
+              name: "Piercing c/ Joia em Titânio Grau Implante",
+              duration: "30m • Joia hipoalergénica incluída",
+              total: 35,
+              deposit: 10,
+              desc: "Perfuração anatómica segura com joalharia em titânio grau implante para cicatrização rápida."
             }
           ]
         },
         {
           id: "aesthetics",
-          actionWord: "Estética",
-          tag: "Clínica de Estética Facial",
-          shortDesc: "Micropigmentação, pestanas e cuidados faciais de alta precisão.",
-          priceHint: "Desde 55€",
-          icon: "◈",
-          presetClass: "preset-aesthetics",
-          portalImage: "",
-          roomInteriorImage: "",
+          wingNumber: "02 • Clínica & Spa",
+          actionWord: "Estética & Head Spa",
+          tag: "Estética, Maquilhagem & Head Spa",
+          shortDesc: "Head Spa, lifting coreano de pestanas, brow lamination, Hydra Gloss, CC Glow, microblading e laser.",
+          wingPhoto: "./assets/studio-interior.jpg",
+          roomBackdrop: "./assets/studio-interior.jpg",
           collaborator: {
-            name: "Inês Ballin",
-            role: "Especialista em Estética",
-            specialty: "Micropigmentação • Pestanas • Skincare",
-            quote: "Realçamos a tua beleza natural com técnicas suaves, seguras e resultados duradouros.",
-            avatar: "IB",
-            photo: ""
+            name: "Especialista Estética Ballint",
+            role: "Responsável • Estética & Bem-Estar",
+            specialty: "Head Spa • Lifting Coreano • Microblading • Skincare & Makeup",
+            quote: "Um ritual de cuidado pensado para saíres mais leve, luminosa e confiante na tua própria pele.",
+            photo: "./assets/studio-interior.jpg"
           },
-          ctaToServices: "Entrar na Clínica & Ver Serviços",
+          ctaToServices: "Entrar na Clínica & Ver Tratamentos",
           isShop: false,
           services: [
             {
-              id: "est-labial",
-              name: "Micropigmentação Labial Aquarela",
-              duration: "2h • Efeito natural",
-              total: 160,
-              deposit: 40,
-              desc: "Revitalização da cor e contorno suave dos lábios sem efeito artificial."
+              id: "est-headspa",
+              name: "Experiência Head Spa Relaxante",
+              duration: "1h • Terapia capilar & massagem",
+              total: 65,
+              deposit: 20,
+              desc: "Limpeza profunda do couro cabeludo, vapor aromático e massagem relaxante de assinatura."
             },
             {
               id: "est-pestanas",
-              name: "Extensão Pestanas Fio a Fio Luxo",
-              duration: "1h 30m • Curvatura personalizada",
+              name: "Lifting Coreano de Pestanas + Brow Lamination",
+              duration: "1h 15m • Olhar natural definido",
               total: 55,
-              deposit: 20,
-              desc: "Aplicação técnica fio a fio ultraleve para um olhar definido e elegante."
+              deposit: 15,
+              desc: "Curvatura e nutrição das pestanas naturais com alinhamento e design de sobrancelhas."
             },
             {
-              id: "est-hydra",
-              name: "Hydra-Facial & Peeling Luminosidade",
-              duration: "1h 15m • Limpeza profunda",
-              total: 75,
-              deposit: 25,
-              desc: "Higienização profunda, esfoliação enzimática e infusão de antioxidantes."
+              id: "est-facial",
+              name: "Limpeza de Pele • CC Glow / Hydra Gloss",
+              duration: "1h 15m • Luminosidade imediata",
+              total: 60,
+              deposit: 20,
+              desc: "Protocolo facial personalizado (limpeza profunda, microneedling, CC Glow ou hidratação labial Hydra Gloss)."
+            },
+            {
+              id: "est-microblading",
+              name: "Microblading & Maquilhagem Profissional",
+              duration: "2h • Estudo de visagismo",
+              total: 150,
+              deposit: 40,
+              desc: "Design hiper-realista de sobrancelhas ou maquilhagem de evento no nosso espaço de beleza."
+            },
+            {
+              id: "est-depilacao",
+              name: "Depilação a Laser / Cera (Corpo & Rosto)",
+              duration: "30m–1h • Feminino & Masculino",
+              total: 40,
+              deposit: 15,
+              desc: "Sessões de depilação a laser ou cera (Brazilian, pernas, rosto, costas ou zonas masculinas)."
             }
           ]
         },
         {
           id: "boutique",
-          actionWord: "Comprar",
-          tag: "Aftercare & Gift Cards",
-          shortDesc: "Cuidados pós-sessão selecionados e Gift Cards prontos a oferecer.",
-          priceHint: "Desde 18€",
-          icon: "❖",
-          presetClass: "preset-boutique",
-          portalImage: "",
-          roomInteriorImage: "",
+          wingNumber: "03 • Boutique",
+          actionWord: "Comprar & Vales",
+          tag: "Joias, Aftercare & Gift Cards",
+          shortDesc: "Joias em titânio grau implante, cuidados pós-sessão e Gift Cards prontos a oferecer.",
+          wingPhoto: "./assets/studio-interior.jpg",
+          roomBackdrop: "./assets/studio-interior.jpg",
           collaborator: {
-            name: "Equipa Ballin",
-            role: "Curadoria & Atendimento",
-            specialty: "Aftercare • Cosmética • Vales Oferta",
-            quote: "Selecionamos apenas fórmulas testadas para cuidar da tua pele antes e depois de cada visita.",
-            avatar: "BS",
-            photo: ""
+            name: "Curadoria Ballint Studio",
+            role: "Boutique & Vales Oferta",
+            specialty: "Joalharia Titânio • Aftercare • Vales Experiência",
+            quote: "Oferece bem-estar ou leva para casa os cuidados ideais para manter a tua pele e piercing impecáveis.",
+            photo: "./assets/studio-interior.jpg"
           },
           ctaToServices: "Entrar na Boutique & Ver Produtos",
           isShop: true,
           services: [
             {
-              id: "shop-creme",
-              name: "Creme Cicatrizante Botânico (50ml)",
-              duration: "Levantamento na loja • Vegan",
-              total: 18,
-              deposit: 18,
-              desc: "Bálsamo reparador com pantenol e calêndula para tatuagens e micropigmentação."
+              id: "shop-joia",
+              name: "Joia Piercing Titânio Grau Implante",
+              duration: "Levantamento na loja • Hipoalergénico",
+              total: 22,
+              deposit: 22,
+              desc: "Peças minimalistas em titânio certificado para orelha, nariz ou umbigo."
             },
             {
-              id: "shop-serum",
-              name: "Sérum Ácido Hialurónico Puro",
-              duration: "30ml • Hidratação intensiva",
-              total: 34,
-              deposit: 34,
-              desc: "Concentrado de triplo peso molecular para manter a pele firme e luminosa."
+              id: "shop-aftercare",
+              name: "Kit Aftercare Tattoo & Skincare",
+              duration: "Levantamento na loja • Fórmula suave",
+              total: 24,
+              deposit: 24,
+              desc: "Bálsamo cicatrizante e solução de limpeza suave recomendada pelas nossas especialistas."
             },
             {
               id: "shop-gift",
-              name: "Gift Card Experiência Ballin",
-              duration: "Validade 12 meses • Digital ou Físico",
+              name: "Vale Oferta Ballint Studio ®",
+              duration: "Digital ou Físico • Validade 12 meses",
               total: 50,
               deposit: 50,
-              desc: "Crédito utilizável em qualquer serviço de tatuagem, estética ou loja na Póvoa de Lanhoso."
+              desc: "Utilizável em Head Spa, Estética, Tatuagem ou Piercing na Póvoa de Lanhoso."
             }
           ]
         }
@@ -1712,28 +1648,17 @@
     /* =========================================================================
        STATE & ELEMENTS
     ========================================================================= */
-    const STEP_DEG = 360 / STUDIO_CONFIG.areas.length;
-
     const state = {
-      stage: "entrance",     // entrance | hall | collaborator | services
-      angle: 0,
-      velocity: 0,
-      activeIndex: 0,
+      stage: "entrance",
       currentArea: null,
-      isDragging: false,
-      dragStartX: 0,
-      dragStartAngle: 0,
-      dragMoved: false,
-      lastPointerX: 0,
-      lastPointerTime: 0,
       selectedService: null,
-      selectedSlot: "Amanhã • 11:00",
+      selectedSlot: "Terça • 10:30",
       countdownInterval: null,
       confirmTimeout: null
     };
 
     const el = {
-      scenePhoto: document.getElementById("scenePhoto"),
+      ambientBgImg: document.getElementById("ambientBgImg"),
       stageLabel: document.getElementById("stageLabel"),
       brandReset: document.getElementById("brandReset"),
       stageEntrance: document.getElementById("stageEntrance"),
@@ -1741,13 +1666,10 @@
       stageCollaborator: document.getElementById("stageCollaborator"),
       stageServices: document.getElementById("stageServices"),
       btnStart: document.getElementById("btnStart"),
-      viewport: document.getElementById("viewport3d"),
-      ring: document.getElementById("carouselRing"),
-      dock: document.getElementById("hallDock"),
+      corridorGallery: document.getElementById("corridorGallery"),
       collabAreaBadge: document.getElementById("collabAreaBadge"),
-      collabPortraitImg: document.getElementById("collabPortraitImg"),
-      collabAvatarFallback: document.getElementById("collabAvatarFallback"),
-      collabRoleLabel: document.getElementById("collabRoleLabel"),
+      collabPhoto: document.getElementById("collabPhoto"),
+      collabRole: document.getElementById("collabRole"),
       collabName: document.getElementById("collabName"),
       collabSpecialty: document.getElementById("collabSpecialty"),
       collabQuote: document.getElementById("collabQuote"),
@@ -1785,16 +1707,77 @@
     };
 
     /* =========================================================================
-       STAGE TRANSITIONS & DYNAMIC BACKDROP
+       AMBIENT GOLDEN DUST PARTICLES (60fps lightweight canvas)
     ========================================================================= */
-    function updateSceneBackdrop(imageUrl, zoomed = false) {
-      if (imageUrl) {
-        el.scenePhoto.style.backgroundImage = `url('${imageUrl}')`;
-        el.scenePhoto.classList.add("visible");
-        el.scenePhoto.classList.toggle("zoomed", zoomed);
-      } else {
-        el.scenePhoto.classList.remove("visible", "zoomed");
+    function initDustParticles() {
+      const canvas = document.getElementById("dustCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(38, Math.floor((w * h) / 28000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -Math.random() * 0.28 - 0.06,
+          a: Math.random() * 0.55 + 0.15
+        }));
       }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 223, 166, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      loop();
+    }
+
+    /* =========================================================================
+       BUILD LIVING ARCHITECTURAL CORRIDOR
+    ========================================================================= */
+    function initStudio() {
+      el.ambientBgImg.style.backgroundImage = `url('${STUDIO_CONFIG.entranceImage}')`;
+
+      el.corridorGallery.innerHTML = "";
+      STUDIO_CONFIG.areas.forEach((area) => {
+        const wing = document.createElement("article");
+        wing.className = "corridor-wing";
+        wing.innerHTML = `
+          <div class="wing-photo" style="background-image:url('${area.wingPhoto}')"></div>
+          <div class="wing-light-beam"></div>
+          <div class="wing-scrim"></div>
+          <div class="wing-arch-outline"></div>
+          <div class="wing-content">
+            <span class="wing-number">${area.wingNumber}</span>
+            <h3 class="wing-title">${area.actionWord}</h3>
+            <p class="wing-desc">${area.shortDesc}</p>
+            <div class="wing-enter-row">
+              <span class="wing-enter-line"></span>
+              <span>Conhecer Especialista →</span>
+            </div>
+          </div>
+        `;
+        wing.addEventListener("click", () => selectArea(area));
+        el.corridorGallery.appendChild(wing);
+      });
     }
 
     function setStage(nextStage) {
@@ -1806,184 +1789,45 @@
       el.stageCollaborator.classList.toggle("active", nextStage === "collaborator");
       el.stageServices.classList.toggle("active", nextStage === "services");
 
-      if (nextStage === "entrance") {
-        document.body.removeAttribute("data-room");
-        updateSceneBackdrop(STUDIO_CONFIG.entranceImage, false);
-      } else if (nextStage === "hall") {
-        document.body.removeAttribute("data-room");
-        el.stageLabel.textContent = "Interior da Loja";
-        updateSceneBackdrop(STUDIO_CONFIG.hallImage, false);
+      if (nextStage === "hall") {
+        el.stageLabel.textContent = "Interior do Studio";
+        el.ambientBgImg.style.backgroundImage = `url('${STUDIO_CONFIG.hallImage}')`;
       } else if (nextStage === "collaborator" && state.currentArea) {
-        document.body.dataset.room = state.currentArea.id;
         el.stageLabel.textContent = state.currentArea.collaborator.name;
-        updateSceneBackdrop(state.currentArea.roomInteriorImage || STUDIO_CONFIG.hallImage, true);
+        el.ambientBgImg.style.backgroundImage = `url('${state.currentArea.roomBackdrop}')`;
       } else if (nextStage === "services" && state.currentArea) {
-        document.body.dataset.room = state.currentArea.id;
         el.stageLabel.textContent = state.currentArea.tag;
-        updateSceneBackdrop(state.currentArea.roomInteriorImage || STUDIO_CONFIG.hallImage, false);
+        el.ambientBgImg.style.backgroundImage = `url('${state.currentArea.roomBackdrop}')`;
         el.stageServices.scrollTop = 0;
       }
     }
 
-    /* =========================================================================
-       BUILD HALL 3D CAROUSEL
-    ========================================================================= */
-    function initStudio() {
-      el.ring.innerHTML = "";
-      el.dock.innerHTML = "";
-
-      STUDIO_CONFIG.areas.forEach((area, index) => {
-        const portal = document.createElement("article");
-        portal.className = "choice-portal";
-        portal.dataset.index = index;
-
-        const hasPhoto = Boolean(area.portalImage);
-        const bgStyle = hasPhoto ? `style="background-image:url('${area.portalImage}')"` : "";
-
-        portal.innerHTML = `
-          <div class="choice-frame">
-            <div class="portal-bg ${area.presetClass} ${hasPhoto ? "has-photo" : ""}" ${bgStyle}></div>
-            <div class="portal-arch"></div>
-            <div class="portal-emblem">${area.icon}</div>
-            <div class="portal-scrim"></div>
-            <div class="portal-top">
-              <span class="portal-tag">${area.tag}</span>
-            </div>
-            <div class="portal-body">
-              <h3 class="portal-action-word">${area.actionWord}</h3>
-              <p class="portal-sub">${area.shortDesc}</p>
-              <div class="portal-footer">
-                <span class="portal-hint">${area.priceHint}</span>
-                <span class="portal-btn">Selecionar →</span>
-              </div>
-            </div>
-          </div>
-        `;
-
-        portal.addEventListener("click", (e) => {
-          if (state.dragMoved) return;
-          e.stopPropagation();
-          selectArea(index);
-        });
-
-        el.ring.appendChild(portal);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dock-btn";
-        btn.innerHTML = `<span>${area.icon}</span><span>${area.actionWord}</span>`;
-        btn.addEventListener("click", () => selectArea(index));
-        el.dock.appendChild(btn);
-      });
-
-      layoutCarouselGeometry();
-      renderCarousel(true);
-      startInertiaLoop();
-      setStage("entrance");
-    }
-
-    function layoutCarouselGeometry() {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const portalW = Math.round(Math.min(vw * 0.78, 360));
-      const portalH = Math.round(Math.min(vh * 0.52, 430));
-      const radius = Math.round(Math.max(portalW * 0.74, Math.min(vw * 0.42, 360)));
-
-      document.documentElement.style.setProperty("--portal-w", `${portalW}px`);
-      document.documentElement.style.setProperty("--portal-h", `${portalH}px`);
-
-      el.ring.querySelectorAll(".choice-portal").forEach((portal, index) => {
-        portal.style.transform = `rotateY(${index * STEP_DEG}deg) translateZ(${radius}px)`;
-      });
-      el.ring.dataset.radius = radius;
-    }
-
-    function normalizeIndex(angleDeg) {
-      const count = STUDIO_CONFIG.areas.length;
-      const raw = Math.round(-angleDeg / STEP_DEG);
-      return ((raw % count) + count) % count;
-    }
-
-    function renderCarousel(updateHighlights = true) {
-      const radius = Number(el.ring.dataset.radius || 300);
-      el.ring.style.transform = `translateZ(${-radius}px) rotateY(${state.angle}deg)`;
-
-      if (updateHighlights) {
-        const frontIdx = normalizeIndex(state.angle);
-        state.activeIndex = frontIdx;
-
-        el.ring.querySelectorAll(".choice-portal").forEach((p, i) => {
-          p.classList.toggle("is-front", i === frontIdx);
-        });
-        el.dock.querySelectorAll(".dock-btn").forEach((b, i) => {
-          b.classList.toggle("active", i === frontIdx);
-        });
-      }
-    }
-
-    function rotateToIndex(targetIndex) {
-      const targetMod = -targetIndex * STEP_DEG;
-      let diff = ((targetMod - state.angle + 540) % 360) - 180;
-      if (diff < -180) diff += 360;
-
-      state.velocity = 0;
-      el.ring.classList.add("snapping");
-      state.angle += diff;
-      renderCarousel(true);
-    }
-
-    /* =========================================================================
-       STEP 2 -> STEP 3 (COLLABORATOR) -> STEP 4 (SERVICES INSIDE ROOM)
-    ========================================================================= */
-    function selectArea(index) {
-      const area = STUDIO_CONFIG.areas[index];
-      if (!area) return;
-
-      rotateToIndex(index);
+    function selectArea(area) {
       state.currentArea = area;
-
-      // Populate Collaborator Spotlight (Stage 3)
       el.collabAreaBadge.textContent = area.tag;
-      el.collabRoleLabel.textContent = area.collaborator.role;
+      el.collabPhoto.src = area.collaborator.photo;
+      el.collabPhoto.alt = area.collaborator.name;
+      el.collabRole.textContent = area.collaborator.role;
       el.collabName.textContent = area.collaborator.name;
       el.collabSpecialty.textContent = area.collaborator.specialty;
       el.collabQuote.textContent = `"${area.collaborator.quote}"`;
       el.btnEnterServicesText.textContent = area.ctaToServices;
-
-      if (area.collaborator.photo) {
-        el.collabPortraitImg.src = area.collaborator.photo;
-        el.collabPortraitImg.alt = area.collaborator.name;
-        el.collabPortraitImg.classList.add("loaded");
-        el.collabAvatarFallback.style.display = "none";
-      } else {
-        el.collabPortraitImg.classList.remove("loaded");
-        el.collabAvatarFallback.style.display = "flex";
-        el.collabAvatarFallback.textContent = area.collaborator.avatar;
-      }
-
-      // Brief beat so user sees the portal center cleanly before zooming into Collaborator
-      setTimeout(() => setStage("collaborator"), 260);
+      setStage("collaborator");
     }
 
     function openAreaServices() {
       const area = state.currentArea;
       if (!area) return;
 
+      el.servicesMiniAvatar.innerHTML = `<img src="${area.collaborator.photo}" alt="${area.collaborator.name}">`;
       el.servicesRoomTitle.textContent = area.tag;
-      el.servicesRoomSub.textContent = `Com ${area.collaborator.name} • ${area.collaborator.specialty}`;
+      el.servicesRoomSub.textContent = `${area.collaborator.name} • ${area.collaborator.specialty}`;
 
-      if (area.collaborator.photo) {
-        el.servicesMiniAvatar.innerHTML = `<img src="${area.collaborator.photo}" alt="${area.collaborator.name}">`;
-      } else {
-        el.servicesMiniAvatar.textContent = area.collaborator.avatar;
-      }
-
-      el.servicesGrid.innerHTML = area.services.map((srv) => {
+      el.servicesGrid.innerHTML = area.services.map((srv, idx) => {
         const depositText = area.isShop ? "Pagamento único" : `Sinal: ${srv.deposit}€`;
-        const ctaText = area.isShop ? `Comprar c/ MB WAY • ${srv.total}€` : `Marcar c/ Sinal (${srv.deposit}€)`;
-
+        const ctaText = area.isShop ? `Comprar • ${srv.total}€` : `Marcar c/ Sinal (${srv.deposit}€)`;
         return `
-          <article class="service-card">
+          <article class="service-card" style="animation-delay:${idx * 75}ms;">
             <div>
               <div class="service-top">
                 <div>
@@ -2016,63 +1860,6 @@
     }
 
     /* =========================================================================
-       DRAG + INERTIA IN HALL 3D
-    ========================================================================= */
-    el.viewport.addEventListener("pointerdown", (e) => {
-      if (state.stage !== "hall") return;
-      state.isDragging = true;
-      state.dragMoved = false;
-      state.dragStartX = e.clientX;
-      state.dragStartAngle = state.angle;
-      state.lastPointerX = e.clientX;
-      state.lastPointerTime = performance.now();
-      state.velocity = 0;
-      el.ring.classList.remove("snapping");
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!state.isDragging) return;
-      const dx = e.clientX - state.dragStartX;
-      if (Math.abs(dx) > 6) state.dragMoved = true;
-
-      const sensitivity = window.innerWidth < 600 ? 0.36 : 0.24;
-      state.angle = state.dragStartAngle + dx * sensitivity;
-
-      const now = performance.now();
-      const dt = Math.max(now - state.lastPointerTime, 8);
-      state.velocity = ((e.clientX - state.lastPointerX) * sensitivity) / (dt / 16);
-      state.lastPointerX = e.clientX;
-      state.lastPointerTime = now;
-
-      renderCarousel(true);
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (!state.isDragging) return;
-      state.isDragging = false;
-      if (Math.abs(state.velocity) < 0.8 && state.dragMoved) {
-        rotateToIndex(normalizeIndex(state.angle));
-      }
-      setTimeout(() => { state.dragMoved = false; }, 40);
-    });
-
-    function startInertiaLoop() {
-      function tick() {
-        if (!state.isDragging && Math.abs(state.velocity) > 0.04) {
-          state.angle += state.velocity;
-          state.velocity *= 0.92;
-          renderCarousel(true);
-          if (Math.abs(state.velocity) <= 0.14) {
-            state.velocity = 0;
-            rotateToIndex(normalizeIndex(state.angle));
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    /* =========================================================================
        MB WAY CHECKOUT
     ========================================================================= */
     function openCheckout(area, service) {
@@ -2090,12 +1877,12 @@
 
       if (area.isShop) {
         el.summaryPayLabel.textContent = "Total a pagar (MB WAY)";
-        el.summaryRestNote.textContent = "Pronto para levantamento na loja (Póvoa de Lanhoso) ou envio digital.";
+        el.summaryRestNote.textContent = "Levantamento na R. Maria da Fonte 164 (Póvoa de Lanhoso) ou envio digital.";
         el.slotGroup.style.display = "none";
       } else {
         const rest = service.total - service.deposit;
         el.summaryPayLabel.textContent = "Sinal de Reserva (MB WAY)";
-        el.summaryRestNote.textContent = `Restante (${rest}€) pago no studio no dia da sessão.`;
+        el.summaryRestNote.textContent = `Restante (${rest}€) pago no studio no dia da marcação.`;
         el.slotGroup.style.display = "block";
       }
 
@@ -2166,16 +1953,16 @@
         el.successView.classList.add("active");
 
         const rand = Math.floor(1000 + Math.random() * 9000);
-        el.bookingRef.textContent = `BLN-${new Date().getFullYear()}-${rand}`;
+        el.bookingRef.textContent = `BLT-${new Date().getFullYear()}-${rand}`;
 
         if (state.currentArea.isShop) {
           el.successDetails.innerHTML =
-            `Obrigado, <strong>${escapeHtml(name)}</strong>! O teu pedido de <strong>${state.selectedService.name}</strong> foi pago (${state.selectedService.deposit}€).`;
+            `Obrigado, <strong>${escapeHtml(name)}</strong>! O teu pedido de <strong>${state.selectedService.name}</strong> foi confirmado (${state.selectedService.deposit}€).`;
         } else {
           el.successDetails.innerHTML =
-            `Obrigado, <strong>${escapeHtml(name)}</strong>! A tua sessão com <strong>${state.currentArea.collaborator.name}</strong> (${state.selectedSlot}) está confirmada com sinal de ${state.selectedService.deposit}€.`;
+            `Obrigado, <strong>${escapeHtml(name)}</strong>! A tua marcação de <strong>${state.selectedService.name}</strong> (${state.selectedSlot}) está confirmada com sinal de ${state.selectedService.deposit}€.`;
         }
-      }, 2400);
+      }, 2200);
     });
 
     function escapeHtml(str) {
@@ -2185,9 +1972,17 @@
     }
 
     /* =========================================================================
-       NAVIGATION LISTENERS
+       NAVIGATION & DOOR OPENING ANIMATION
     ========================================================================= */
-    el.btnStart.addEventListener("click", () => setStage("hall"));
+    el.btnStart.addEventListener("click", () => {
+      el.stageEntrance.classList.add("opening");
+      // Reveal Hall behind the parting doors
+      setTimeout(() => {
+        setStage("hall");
+        setTimeout(() => el.stageEntrance.classList.remove("opening"), 900);
+      }, 420);
+    });
+
     el.brandReset.addEventListener("click", () => setStage("hall"));
     el.btnBackToHall.addEventListener("click", () => setStage("hall"));
     el.btnEnterServices.addEventListener("click", openAreaServices);
@@ -2203,11 +1998,7 @@
       setStage("hall");
     });
 
-    window.addEventListener("resize", () => {
-      layoutCarouselGeometry();
-      renderCarousel(false);
-    });
-
+    initDustParticles();
     initStudio();
   </script>
 </body>
