@@ -223,19 +223,31 @@
     }
 
     /* =========================================================================
-       STAGE 1: ENTRADA COM PORTAS QUE ABREM
+       STAGE 1: ENTRADA COM PORTAS QUE ABREM + SCROLL (SOBRE NÓS & AVALIAÇÕES)
     ========================================================================= */
     .stage-entrance {
       z-index: 30;
+      display: block;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .entrance-hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: calc(64px + var(--safe-bottom));
-      overflow: hidden;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      padding: 24px 18px calc(22px + var(--safe-bottom));
     }
 
     .door-panel {
-      position: absolute;
+      position: fixed;
       top: 0;
       bottom: 0;
       width: 50.2%;
@@ -270,9 +282,372 @@
       transition: opacity 0.55s var(--ease-cinematic), transform 0.75s var(--ease-cinematic);
     }
 
-    .stage-entrance.opening .entrance-content {
+    .stage-entrance.opening .entrance-content,
+    .stage-entrance.opening .entrance-scroll-sections,
+    .stage-entrance.opening .scroll-cue {
       opacity: 0;
       transform: translateY(14px) scale(1.04);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(11, 16, 20, 0.55);
+      border: 1px solid rgba(214, 177, 100, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.70rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.4s, transform 0.3s, background 0.3s;
+    }
+
+    .scroll-cue:hover {
+      background: rgba(11, 16, 20, 0.78);
+      transform: translateY(2px);
+    }
+
+    .scroll-arrow {
+      display: inline-block;
+      animation: gentleBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* SCROLLABLE ABOUT & REVIEWS SECTIONS ON FIRST PAGE */
+    .entrance-scroll-sections {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(11, 16, 20, 0) 0%, rgba(11, 16, 20, 0.86) 90px, rgba(9, 13, 17, 0.96) 240px);
+      padding: 96px 20px calc(54px + var(--safe-bottom));
+      transition: opacity 0.5s var(--ease-cinematic);
+    }
+
+    .landing-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .landing-card {
+      border-radius: 26px;
+      padding: clamp(22px, 4vw, 36px);
+      background: rgba(15, 22, 28, 0.86);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+
+    .landing-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .landing-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-text {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: #dad5cc;
+      font-weight: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .about-highlights { grid-template-columns: 1fr; }
+    }
+
+    .highlight-box {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .highlight-num {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .highlight-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .about-info-panel {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(11, 16, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .info-row strong { color: var(--text-primary); }
+
+    /* REVIEWS & STAR RATING SYSTEM */
+    .reviews-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .rating-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: rgba(214, 177, 100, 0.12);
+      border: 1px solid rgba(214, 177, 100, 0.38);
+    }
+
+    .rating-big-score {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .rating-stars-gold {
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+    }
+
+    .rating-count-text {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .reviews-layout { grid-template-columns: 1fr; }
+    }
+
+    .review-form-box {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(11, 16, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-form-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .star-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.7rem;
+      color: rgba(255, 255, 255, 0.20);
+      cursor: pointer;
+      transition: transform 0.18s, color 0.18s;
+      line-height: 1;
+      padding: 2px;
+    }
+
+    .star-btn.active,
+    .star-btn.hover {
+      color: var(--gold-light);
+      text-shadow: 0 0 14px rgba(214, 177, 100, 0.45);
+      transform: scale(1.12);
+    }
+
+    .star-label {
+      font-size: 0.76rem;
+      color: var(--gold);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .review-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .review-textarea:focus,
+    .review-select:focus {
+      border-color: var(--gold);
+    }
+
+    .review-select {
+      width: 100%;
+      padding: 11px 14px;
+      background: #121b22;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .review-feedback {
+      font-size: 0.76rem;
+      min-height: 18px;
+      color: var(--success);
+    }
+
+    .review-feedback.error {
+      color: #ff6b7d;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeUp 0.45s var(--ease-out-expo) both;
+    }
+
+    .review-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-author {
+      font-weight: 600;
+      font-size: 0.90rem;
+      color: var(--text-primary);
+    }
+
+    .review-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .review-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(214, 177, 100, 0.12);
+      border: 1px solid rgba(214, 177, 100, 0.28);
+    }
+
+    .review-text {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .landing-bottom-cta {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(214, 177, 100, 0.14), rgba(15, 22, 28, 0.88));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
     .rating-chip {
@@ -1301,28 +1676,157 @@
   </header>
 
   <!-- =========================================================================
-       STAGE 1: ENTRADA DO STUDIO
+       STAGE 1: ENTRADA DO STUDIO + SCROLL (SOBRE NÓS & AVALIAÇÕES)
   ========================================================================= -->
   <section class="stage stage-entrance active" id="stageEntrance">
     <div class="door-panel door-left"></div>
     <div class="door-panel door-right"></div>
 
-    <div class="entrance-content">
-      <div class="rating-chip">★★★★★ 5.0 • 47 Avaliações • Estética & Tattoo</div>
-      <div class="entrance-arch-mark"><span>B</span></div>
-      <div class="entrance-eyebrow">Estética • Head Spa • Tattoo • Piercing</div>
-      <h1 class="entrance-title">BALLINT STUDIO</h1>
-      <p class="entrance-subtitle">
-        Um espaço de autor na Póvoa de Lanhoso. Entra no nosso studio, escolhe a especialista certa para a tua necessidade e reserva o teu momento.
-      </p>
-      <button class="btn-gold-primary" id="btnStart" type="button">
-        <span>Vamos Começar</span>
-        <span aria-hidden="true">→</span>
+    <!-- HERO COM A FACHADA CLARA E ILUMINADA -->
+    <div class="entrance-hero">
+      <div class="entrance-content">
+        <div class="rating-chip" id="heroRatingChip">★★★★★ 5.0 • 47 Avaliações • Estética & Tattoo</div>
+        <div class="entrance-arch-mark"><span>B</span></div>
+        <div class="entrance-eyebrow">Estética • Head Spa • Tattoo • Piercing</div>
+        <h1 class="entrance-title">BALLINT STUDIO</h1>
+        <p class="entrance-subtitle">
+          Um espaço de autor na Póvoa de Lanhoso. Entra no nosso studio, escolhe a especialista certa para a tua necessidade e reserva o teu momento.
+        </p>
+        <button class="btn-gold-primary" id="btnStart" type="button">
+          <span>Vamos Começar</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <button class="scroll-cue" id="btnScrollAbout" type="button">
+        <span>Sobre Nós & Avaliações <span class="scroll-arrow">↓</span></span>
       </button>
     </div>
 
-    <div class="entrance-address">
-      <span>✦</span> R. Maria da Fonte 164 • Póvoa de Lanhoso <span>✦</span>
+    <!-- SECÇÕES DE SCROLL NA PRIMEIRA PÁGINA -->
+    <div class="entrance-scroll-sections" id="aboutSection">
+      <div class="landing-inner">
+
+        <!-- SOBRE NÓS RÁPIDO -->
+        <article class="landing-card">
+          <div class="landing-eyebrow">A Nossa História • Póvoa de Lanhoso</div>
+          <h2 class="landing-heading">Um espaço criado para cuidar de ti ao detalhe</h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                O <strong>Ballint Studio ®</strong> nasceu no coração da <strong>Póvoa de Lanhoso</strong> com uma visão simples: juntar, num único espaço calmo e luminoso, a precisão da <strong>tatuagem fine line e piercing</strong> com o cuidado especializado da <strong>estética avançada e Head Spa</strong>.
+              </p>
+              <p>
+                Aqui ninguém faz tudo ao mesmo tempo — temos <strong>4 esteticistas dedicadas</strong> (maquilhagem & olhar, pés & massagens, rosto & Head Spa, e depilação laser/cera) e uma equipa dedicada de tattoo e piercing em titânio grau implante, para que cada visita seja verdadeiramente personalizada.
+              </p>
+              <div class="about-highlights">
+                <div class="highlight-box">
+                  <div class="highlight-num">4</div>
+                  <div class="highlight-label">Esteticistas por Função</div>
+                </div>
+                <div class="highlight-box">
+                  <div class="highlight-num">5.0★</div>
+                  <div class="highlight-label">Classificação Clientes</div>
+                </div>
+                <div class="highlight-box">
+                  <div class="highlight-num">100%</div>
+                  <div class="highlight-label">Atendimento Dedicado</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-info-panel">
+              <div class="info-row"><span>📍</span><div><strong>Morada:</strong> R. Maria da Fonte 164, 4830-582 Póvoa de Lanhoso</div></div>
+              <div class="info-row"><span>🕒</span><div><strong>Horário:</strong> Terça a Sexta, 10:00–18:00 • Sábado, 10:00–15:00</div></div>
+              <div class="info-row"><span>📞</span><div><strong>Contacto:</strong> <a class="footer-link" href="tel:+351927332770">+351 927 332 770</a></div></div>
+              <div class="info-row"><span>🚗</span><div><strong>Facilidades:</strong> Estacionamento gratuito na rua • Marcação recomendada</div></div>
+              <div class="info-row"><span>✦</span><div><a class="footer-link" href="https://www.instagram.com/ballintstudio.official/" target="_blank" rel="noopener">@ballintstudio.official no Instagram</a></div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- AVALIAÇÕES E COMENTÁRIOS INTERATIVOS -->
+        <article class="landing-card" id="reviewsSection">
+          <div class="reviews-top">
+            <div>
+              <div class="landing-eyebrow">Experiências Reais</div>
+              <h2 class="landing-heading" style="margin-bottom:0;">Avaliações & Comentários</h2>
+            </div>
+            <div class="rating-summary-pill">
+              <div class="rating-big-score" id="avgScoreValue">5.0</div>
+              <div>
+                <div class="rating-stars-gold" id="avgStarsDisplay">★★★★★</div>
+                <div class="rating-count-text" id="totalReviewsLabel">Baseado em 47 avaliações</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-layout">
+            <!-- FORMULÁRIO PARA DAR ESTRELAS E COMENTAR -->
+            <form class="review-form-box" id="reviewForm">
+              <h3 class="review-form-title">Deixa a tua avaliação</h3>
+
+              <div>
+                <label class="form-label">Quantas estrelas dás ao studio?</label>
+                <div class="star-picker-row" id="starPicker" role="radiogroup" aria-label="Escolher classificação de 1 a 5 estrelas">
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1 estrela">★</button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2 estrelas">★</button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3 estrelas">★</button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4 estrelas">★</button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5 estrelas">★</button>
+                  <span class="star-label" id="starLabel">Excelente!</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="reviewName">O teu nome</label>
+                <div class="input-wrap">
+                  <input class="form-input" id="reviewName" type="text" maxlength="40" placeholder="Ex.: Sofia Ferreira" />
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="reviewServiceTag">Serviço realizado</label>
+                <select class="review-select" id="reviewServiceTag">
+                  <option value="Head Spa & Rosto">Head Spa & Rosto</option>
+                  <option value="Tatuagem Fine Line">Tatuagem Fine Line</option>
+                  <option value="Maquilhagem & Pestanas">Maquilhagem & Pestanas</option>
+                  <option value="Pés, Unhas & Massagens">Pés, Unhas & Massagens</option>
+                  <option value="Depilação Laser & Cera">Depilação Laser & Cera</option>
+                  <option value="Piercing & Boutique">Piercing & Boutique</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="reviewComment">O teu comentário</label>
+                <textarea class="review-textarea" id="reviewComment" maxlength="280" placeholder="Conta-nos como foi a tua visita ao Ballint Studio..."></textarea>
+              </div>
+
+              <div class="review-feedback" id="reviewFeedback"></div>
+
+              <button class="btn-book" type="submit">
+                <span>Publicar Avaliação ★</span>
+              </button>
+            </form>
+
+            <!-- LISTA DE COMENTÁRIOS -->
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+        </article>
+
+        <!-- CTA FINAL PARA ENTRAR NO STUDIO -->
+        <div class="landing-bottom-cta">
+          <div class="landing-eyebrow" style="margin-bottom:0;">Pronto para conhecer o espaço?</div>
+          <h3 style="font-family:var(--font-serif); font-size:clamp(1.6rem, 4vw, 2.2rem); font-weight:500;">
+            Entra no Ballint Studio e escolhe a tua especialista
+          </h3>
+          <button class="btn-gold-primary" id="btnStartBottom" type="button">
+            <span>Vamos Começar</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+      </div>
     </div>
   </section>
 
@@ -2167,14 +2671,199 @@
     }
 
     /* =========================================================================
+       INTERACTIVE REVIEWS & STAR RATING (PERSISTED IN LOCALSTORAGE)
+    ========================================================================= */
+    const BASE_REVIEW_COUNT = 47;
+    const BASE_RATING_SUM = 47 * 5;
+    const STORAGE_KEY = "ballint_studio_reviews_v1";
+
+    const DEFAULT_REVIEWS = [
+      {
+        name: "Beatriz Mendes",
+        service: "Head Spa & Rosto",
+        stars: 5,
+        date: "Há 3 dias",
+        text: "O Head Spa foi a experiência mais relaxante que já fiz na Póvoa de Lanhoso! O espaço é super limpo, calmo e a equipa super atenciosa."
+      },
+      {
+        name: "Inês Costa",
+        service: "Tatuagem Fine Line",
+        stars: 5,
+        date: "Há 1 semana",
+        text: "Fiz a minha primeira tatuagem fine line aqui e fiquei apaixonada pelo traço delicado. Super cuidado com a higiene e resultado impecável."
+      },
+      {
+        name: "Carolina Silva",
+        service: "Maquilhagem & Pestanas",
+        stars: 5,
+        date: "Há 2 semanas",
+        text: "Adorei o lifting coreano de pestanas e brow lamination! Fica super natural e cada esteticista domina mesmo a sua área."
+      },
+      {
+        name: "Rita Oliveira",
+        service: "Pés, Unhas & Massagens",
+        stars: 5,
+        date: "Há 3 semanas",
+        text: "Pedicure spa fantástica e ambiente super acolhedor. Recomendo 100%, nota-se o carinho em cada detalhe do studio."
+      }
+    ];
+
+    const STAR_LABELS = {
+      1: "Pode melhorar",
+      2: "Razoável",
+      3: "Bom",
+      4: "Muito bom!",
+      5: "Excelente!"
+    };
+
+    let selectedStars = 5;
+
+    function loadUserReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUserReviews(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function renderReviews() {
+      const userReviews = loadUserReviews();
+      const allReviews = [...userReviews, ...DEFAULT_REVIEWS];
+
+      const extraCount = userReviews.length;
+      const totalCount = BASE_REVIEW_COUNT + extraCount;
+      const totalSum = BASE_RATING_SUM + userReviews.reduce((acc, r) => acc + r.stars, 0);
+      const avg = (totalSum / totalCount).toFixed(1);
+
+      const heroChip = document.getElementById("heroRatingChip");
+      const avgVal = document.getElementById("avgScoreValue");
+      const totalLabel = document.getElementById("totalReviewsLabel");
+      const listEl = document.getElementById("reviewsList");
+
+      if (heroChip) heroChip.textContent = `★★★★★ ${avg} • ${totalCount} Avaliações • Estética & Tattoo`;
+      if (avgVal) avgVal.textContent = avg;
+      if (totalLabel) totalLabel.textContent = `Baseado em ${totalCount} avaliações`;
+
+      listEl.innerHTML = allReviews.map((r) => {
+        const starsStr = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+        return `
+          <div class="review-item">
+            <div class="review-item-head">
+              <div>
+                <div class="review-author">${escapeHtml(r.name)}</div>
+                <div class="review-meta">${escapeHtml(r.date)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="rating-stars-gold" style="font-size:0.86rem;">${starsStr}</div>
+                <span class="review-tag" style="margin-top:4px;">${escapeHtml(r.service)}</span>
+              </div>
+            </div>
+            <p class="review-text">${escapeHtml(r.text)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initReviewWidget() {
+      const picker = document.getElementById("starPicker");
+      const label = document.getElementById("starLabel");
+      const form = document.getElementById("reviewForm");
+      const nameInput = document.getElementById("reviewName");
+      const serviceSelect = document.getElementById("reviewServiceTag");
+      const commentInput = document.getElementById("reviewComment");
+      const feedback = document.getElementById("reviewFeedback");
+
+      function paintStars(val, isHover = false) {
+        picker.querySelectorAll(".star-btn").forEach((btn) => {
+          const v = Number(btn.dataset.value);
+          btn.classList.toggle("active", !isHover && v <= val);
+          btn.classList.toggle("hover", isHover && v <= val);
+        });
+        label.textContent = STAR_LABELS[val] || "Excelente!";
+      }
+
+      picker.addEventListener("mouseover", (e) => {
+        const btn = e.target.closest(".star-btn");
+        if (btn) paintStars(Number(btn.dataset.value), true);
+      });
+
+      picker.addEventListener("mouseleave", () => paintStars(selectedStars, false));
+
+      picker.addEventListener("click", (e) => {
+        const btn = e.target.closest(".star-btn");
+        if (!btn) return;
+        selectedStars = Number(btn.dataset.value);
+        paintStars(selectedStars, false);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const text = commentInput.value.trim();
+
+        if (name.length < 2) {
+          feedback.textContent = "Por favor, escreve o teu nome.";
+          feedback.classList.add("error");
+          nameInput.focus();
+          return;
+        }
+        if (text.length < 6) {
+          feedback.textContent = "Escreve um pequeno comentário sobre a tua experiência.";
+          feedback.classList.add("error");
+          commentInput.focus();
+          return;
+        }
+
+        const newReview = {
+          name,
+          service: serviceSelect.value,
+          stars: selectedStars,
+          date: "Agora mesmo",
+          text
+        };
+
+        const current = loadUserReviews();
+        current.unshift(newReview);
+        saveUserReviews(current);
+
+        nameInput.value = "";
+        commentInput.value = "";
+        selectedStars = 5;
+        paintStars(5, false);
+
+        feedback.classList.remove("error");
+        feedback.textContent = "Obrigado pela tua avaliação! Já aparece nos comentários.";
+        renderReviews();
+      });
+
+      renderReviews();
+    }
+
+    /* =========================================================================
        NAVIGATION LISTENERS
     ========================================================================= */
-    el.btnStart.addEventListener("click", () => {
+    function triggerEnterStudio() {
       el.stageEntrance.classList.add("opening");
       setTimeout(() => {
         setStage("hall");
+        el.stageEntrance.scrollTop = 0;
         setTimeout(() => el.stageEntrance.classList.remove("opening"), 900);
       }, 420);
+    }
+
+    el.btnStart.addEventListener("click", triggerEnterStudio);
+    document.getElementById("btnStartBottom").addEventListener("click", triggerEnterStudio);
+    document.getElementById("btnScrollAbout").addEventListener("click", () => {
+      document.getElementById("aboutSection").scrollIntoView({ behavior: "smooth" });
     });
 
     el.brandReset.addEventListener("click", () => setStage("hall"));
@@ -2211,6 +2900,7 @@
 
     initDustParticles();
     initStudio();
+    initReviewWidget();
   </script>
 </body>
 </html>
