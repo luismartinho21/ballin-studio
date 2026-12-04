@@ -1798,8 +1798,8 @@
               </div>
 
               <div>
-                <label class="form-label" for="reviewComment">O teu comentário</label>
-                <textarea class="review-textarea" id="reviewComment" maxlength="280" placeholder="Conta-nos como foi a tua visita ao Ballint Studio..."></textarea>
+                <label class="form-label" for="reviewComment">O teu comentário (opcional)</label>
+                <textarea class="review-textarea" id="reviewComment" maxlength="280" placeholder="Opcional — se quiseres, conta-nos como foi a tua visita..."></textarea>
               </div>
 
               <div class="review-feedback" id="reviewFeedback"></div>
@@ -2760,7 +2760,8 @@
       if (avgVal) avgVal.textContent = avg;
       if (totalLabel) totalLabel.textContent = `Baseado em ${totalCount} avaliações`;
 
-      listEl.innerHTML = allReviews.map((r) => {
+      const visibleComments = allReviews.filter((r) => r.text && r.text.trim().length > 0);
+      listEl.innerHTML = visibleComments.map((r) => {
         const starsStr = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
         return `
           <div class="review-item">
@@ -2823,12 +2824,6 @@
           nameInput.focus();
           return;
         }
-        if (text.length < 6) {
-          feedback.textContent = "Escreve um pequeno comentário sobre a tua experiência.";
-          feedback.classList.add("error");
-          commentInput.focus();
-          return;
-        }
 
         const newReview = {
           name,
@@ -2842,13 +2837,16 @@
         current.unshift(newReview);
         saveUserReviews(current);
 
+        const givenStars = selectedStars;
         nameInput.value = "";
         commentInput.value = "";
         selectedStars = 5;
         paintStars(5, false);
 
         feedback.classList.remove("error");
-        feedback.textContent = "Obrigado pela tua avaliação! Já aparece nos comentários.";
+        feedback.textContent = text
+          ? "Obrigado pela tua avaliação! Já aparece nos comentários."
+          : `Obrigado! A tua classificação de ${givenStars}★ foi adicionada à média do studio.`;
         renderReviews();
       });
 
